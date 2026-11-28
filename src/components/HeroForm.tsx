@@ -91,7 +91,7 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
           className={`flex items-center bg-white rounded-2xl border-2 transition-all duration-200 shadow-lg shadow-slate-100/80 ${
             error
               ? "border-red-300"
-              : "border-slate-200 focus-within:border-[#3B5BDB] focus-within:shadow-indigo-100/60"
+              : "border-slate-200 focus-within:border-[#5CCB78] focus-within:shadow-emerald-100/60"
           }`}
         >
           <div className="pl-4 pr-2 text-slate-400 shrink-0">
@@ -114,8 +114,9 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
           <div className="p-2 shrink-0">
             <button
               type="submit"
+              data-primary-action
               disabled={isPending || !url.trim()}
-              className="relative overflow-hidden flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-linear-to-r from-[#3B5BDB] to-[#6366F1] rounded-xl shadow-md shadow-indigo-200/60 hover:shadow-indigo-300/70 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all duration-200 btn-shimmer"
+              className="relative overflow-hidden flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#12351E] bg-linear-to-r from-[#98FF98] to-[#78E88F] rounded-xl shadow-md shadow-emerald-200/60 hover:shadow-emerald-300/70 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all duration-200 btn-shimmer"
             >
               {isPending ? (
                 <>
@@ -151,7 +152,7 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
 
       {/* Result card — link + QR side by side */}
       {result && shortUrl && (
-        <div className="mt-4 bg-linear-to-r from-indigo-50 to-blue-50 rounded-2xl border border-indigo-100 overflow-hidden animate-fade-up">
+        <div className="mt-4 bg-linear-to-r from-emerald-50 to-teal-50 rounded-2xl border border-emerald-100 overflow-hidden animate-fade-up">
           {/* Header */}
           <div className="flex items-center gap-2 px-5 pt-4 pb-3">
             <div className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center shrink-0">
@@ -167,12 +168,12 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
             {/* Left — link + actions */}
             <div className="flex-1 flex flex-col gap-3 min-w-0">
               {/* Short URL pill */}
-              <div className="flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-indigo-100">
-                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="text-indigo-500 shrink-0">
-                  <path d="M6 9C6.24 9.32 6.54 9.57 6.89 9.74C7.23 9.91 7.61 10 8 10.02C8.39 10.04 8.77 9.97 9.13 9.83C9.49 9.69 9.81 9.47 10.07 9.19L11.57 7.69C12.07 7.16 12.34 6.46 12.33 5.74C12.32 5.02 12.03 4.33 11.51 3.82C11 3.31 10.31 3.02 9.59 3.01C8.87 3 8.17 3.27 7.64 3.77L6.82 4.58" stroke="#4C6EF5" strokeWidth="1.3" strokeLinecap="round" />
-                  <path d="M9 6C8.76 5.68 8.46 5.43 8.11 5.26C7.77 5.09 7.39 5 7 4.98C6.61 4.96 6.23 5.03 5.87 5.17C5.51 5.31 5.19 5.53 4.93 5.81L3.43 7.31C2.93 7.84 2.66 8.54 2.67 9.26C2.68 9.98 2.97 10.67 3.49 11.18C4 11.69 4.69 11.98 5.41 11.99C6.13 12 6.83 11.73 7.36 11.23L8.18 10.42" stroke="#4C6EF5" strokeWidth="1.3" strokeLinecap="round" />
+              <div className="flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-emerald-100">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="text-emerald-500 shrink-0">
+                  <path d="M6 9C6.24 9.32 6.54 9.57 6.89 9.74C7.23 9.91 7.61 10 8 10.02C8.39 10.04 8.77 9.97 9.13 9.83C9.49 9.69 9.81 9.47 10.07 9.19L11.57 7.69C12.07 7.16 12.34 6.46 12.33 5.74C12.32 5.02 12.03 4.33 11.51 3.82C11 3.31 10.31 3.02 9.59 3.01C8.87 3 8.17 3.27 7.64 3.77L6.82 4.58" stroke="#10B981" strokeWidth="1.3" strokeLinecap="round" />
+                  <path d="M9 6C8.76 5.68 8.46 5.43 8.11 5.26C7.77 5.09 7.39 5 7 4.98C6.61 4.96 6.23 5.03 5.87 5.17C5.51 5.31 5.19 5.53 4.93 5.81L3.43 7.31C2.93 7.84 2.66 8.54 2.67 9.26C2.68 9.98 2.97 10.67 3.49 11.18C4 11.69 4.69 11.98 5.41 11.99C6.13 12 6.83 11.73 7.36 11.23L8.18 10.42" stroke="#10B981" strokeWidth="1.3" strokeLinecap="round" />
                 </svg>
-                <span className="font-mono text-sm font-semibold text-indigo-600 flex-1 truncate">
+                <span className="font-mono text-sm font-semibold text-emerald-700 flex-1 truncate">
                   {shortUrl}
                 </span>
               </div>
@@ -185,7 +186,7 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
                   className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-xl transition-all duration-200 ${
                     copied
                       ? "bg-emerald-100 text-emerald-700 copy-success"
-                      : "bg-indigo-600 text-white hover:bg-indigo-700"
+                      : "bg-emerald-600 text-white hover:bg-emerald-700"
                   }`}
                 >
                   {copied ? (
@@ -211,7 +212,7 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
                   onClick={handleDownloadQr}
                   disabled={!qrDataUrl}
                   title="Download QR code as PNG"
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-xl bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-xl bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                     <path d="M6 1V8M6 8L3.5 5.5M6 8L8.5 5.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -223,19 +224,19 @@ export default function HeroForm({ redirectBase = "https://wrappp.link" }: Props
             </div>
 
             {/* Divider */}
-            <div className="w-px bg-indigo-100 mx-4 self-stretch" />
+            <div className="w-px bg-emerald-100 mx-4 self-stretch" />
 
             {/* Right — QR preview */}
             <div className="shrink-0 flex items-center justify-center">
               {!qrDataUrl ? (
-                <div className="w-[88px] h-[88px] rounded-xl bg-white border border-indigo-100 flex items-center justify-center">
-                  <svg className="animate-spin w-5 h-5 text-indigo-300" viewBox="0 0 24 24" fill="none">
+                <div className="w-[88px] h-[88px] rounded-xl bg-white border border-emerald-100 flex items-center justify-center">
+                  <svg className="animate-spin w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
                 </div>
               ) : (
-                <div className="p-1.5 rounded-xl bg-white border-2 border-indigo-100 shadow-sm">
+                <div className="p-1.5 rounded-xl bg-white border-2 border-emerald-100 shadow-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={qrDataUrl}
