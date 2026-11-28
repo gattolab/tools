@@ -10,10 +10,10 @@ const inter = Inter({
 });
 
 const SITE_URL = process.env.SITE_URL ?? "https://wrappp.io";
-const SITE_NAME = "Wrappp";
-const DEFAULT_TITLE = "Wrappp — Smart URL Shortener";
+const SITE_NAME = "DevKit";
+const DEFAULT_TITLE = "DevKit — Developer Toolbox";
 const DEFAULT_DESCRIPTION =
-  "Transform long URLs into powerful short links with QR codes and 30-day rolling expiry. Free, instant, no sign-up required. Built for developers and teams.";
+  "DevKit is a fast developer toolbox: URL shortener, JSON formatter and diff, password generator, Base64, JWT decoder, case converter and YAML validator. Free, runs in your browser, no sign-up required.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   keywords: [
+    "developer tools",
+    "JSON formatter",
+    "JWT decoder",
+    "Base64 encoder",
+    "YAML validator",
+    "password generator",
     "URL shortener",
-    "link shortener",
-    "short links",
     "QR code generator",
-    "link management",
-    "free URL shortener",
-    "open source URL shortener",
-    "REST API link shortener",
   ],
   authors: [{ name: "Gatto Lab", url: "https://github.com/gattolab" }],
   creator: "Gatto Lab",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Wrappp — Smart URL Shortener",
+        alt: "DevKit — Developer Toolbox",
       },
     ],
   },

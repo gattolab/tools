@@ -1,6 +1,6 @@
-# wrappp-web
+# DevKit (wrappp-web)
 
-Frontend for [Wrappp](https://wrappp.link) — a minimalist URL shortener with QR code generation, live health status, and a rolling 30-day link expiry policy.
+Frontend for **DevKit** — a developer toolbox with a URL shortener ([Wrappp](https://wrappp.link) backend), JSON formatter and diff, password generator, Base64, JWT decoder, case converter and YAML validator.
 
 Built with **Next.js 16 (App Router)** 
 
@@ -22,7 +22,7 @@ Built with **Next.js 16 (App Router)**
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 24+
 - A running instance of the [wrappp backend API](https://github.com/gattolab/wrappp)
 
 ### Setup

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import HeroIllustration from "@/components/HeroIllustration";
-import HeroForm from "@/components/HeroForm";
-import Footer from "@/components/Footer";
+import Toolbox from "@/components/Toolbox";
 
 const SITE_URL = process.env.SITE_URL ?? "https://wrappp.io";
 const REDIRECT_BASE = process.env.REDIRECT_BASE ?? "https://go.wrappp.io";
@@ -18,9 +16,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "Wrappp",
+      name: "DevKit",
       description:
-        "Free URL shortener with QR code generation and 30-day rolling link expiry.",
+        "Free to use developer toolbox: URL shortener, JSON formatter and diff, password generator, Base64, JWT decoder, case converter and YAML validator.",
       potentialAction: {
         "@type": "SearchAction",
         target: {
@@ -33,10 +31,10 @@ const jsonLd = {
     {
       "@type": "WebApplication",
       "@id": `${SITE_URL}/#app`,
-      name: "Wrappp",
+      name: "DevKit",
       url: SITE_URL,
       description:
-        "Transform long URLs into short links with QR codes. Links are active for 30 days and automatically renewed on each click.",
+        "Developer toolbox with a URL shortener (QR codes, 30-day rolling expiry), JSON formatter and diff, password generator, Base64, JWT decoder, case converter and YAML validator.",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       browserRequirements: "Requires JavaScript",
@@ -52,10 +50,13 @@ const jsonLd = {
         url: "https://github.com/gattolab",
       },
       featureList: [
-        "Instant URL shortening",
-        "QR code generation",
-        "30-day rolling link expiry",
-        "REST API access",
+        "URL shortening with QR codes",
+        "JSON formatter and diff",
+        "Password generator",
+        "Base64 encoder and decoder",
+        "JWT decoder",
+        "Case converter",
+        "YAML validator",
         "No account required",
       ],
     },
@@ -76,51 +77,11 @@ const jsonLd = {
 export default async function Home() {
   return (
     <>
-      {/* JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <div className="h-screen flex flex-col hero-gradient relative overflow-hidden">
-        {/* Shared background decorations */}
-        <div className="absolute inset-0 grid-pattern pointer-events-none" />
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-indigo-200/20 rounded-full blur-3xl animate-pulse pointer-events-none" style={{ animationDuration: "4s" }} />
-        <div className="absolute bottom-1/4 right-1/3 w-56 h-56 bg-blue-200/20 rounded-full blur-3xl animate-pulse pointer-events-none" style={{ animationDuration: "6s", animationDelay: "2s" }} />
-
-        {/* Hero */}
-        <main id="hero" className="relative flex-1 flex items-center pt-16 overflow-hidden">
-          <div className="relative max-w-7xl mx-auto px-6 lg:px-8 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              {/* Left: Content */}
-              <div className="flex flex-col justify-center py-8 lg:py-0">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.08] mb-6">
-                  Shorten links.{" "}
-                  <br className="hidden sm:block" />
-                  <span className="gradient-text">Amplify reach.</span>
-                </h1>
-
-                <p className="text-lg lg:text-xl text-slate-500 leading-relaxed mb-10 max-w-xl">
-                  Transform any URL into a powerful short link with a QR code.
-                  Free, instant, no sign-up required.
-                </p>
-
-              <div className="max-w-2xl">
-                <HeroForm redirectBase={REDIRECT_BASE} />
-              </div>
-              </div>
-
-              {/* Right: 3D Illustration */}
-              <div className="hidden lg:flex items-center justify-center relative h-[520px]" aria-hidden="true">
-                <HeroIllustration />
-              </div>
-            </div>
-          </div>
-        </main>
-
-        {/* Footer */}
-        <Footer />
-      </div>
+      <Toolbox redirectBase={REDIRECT_BASE} />
     </>
   );
 }

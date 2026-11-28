@@ -1,6 +1,6 @@
 # ── Stage 1: deps ─────────────────────────────────────────────────────────────
 # Install production + dev dependencies in a clean layer.
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat
 
 WORKDIR /app
@@ -11,7 +11,7 @@ RUN npm ci --frozen-lockfile
 
 # ── Stage 2: builder ───────────────────────────────────────────────────────────
 # Build the Next.js app with standalone output.
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -27,7 +27,7 @@ RUN npm run build
 
 # ── Stage 3: runner ────────────────────────────────────────────────────────────
 # Minimal production image using the standalone output.
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 
