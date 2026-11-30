@@ -27,4 +27,3 @@ jobs:
       gitops_repository: ${{ vars.GITOPS_REPOSITORY }}
     secrets:
       gitops_pat: ${{ secrets.GITOPS_PAT }}
-      ghcr_token: ${{ secrets.GHCR_TOKEN }}
