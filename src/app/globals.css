@@ -208,15 +208,15 @@ body {
 
 /* Developer toolbox */
 .toolbox-shell {
-  --tb-bg: #f6faf8;
+  --tb-bg: #f7fcf7;
   --tb-panel: #ffffff;
-  --tb-text: #14231d;
-  --tb-muted: #6b8078;
-  --tb-border: #e1ebe6;
-  --tb-soft: #f0f6f3;
+  --tb-text: #1e2b23;
+  --tb-muted: #74857a;
+  --tb-border: #e2efe4;
+  --tb-soft: #f0faf0;
   --tb-accent: #98ff98;
-  --tb-accent-ink: #267a45;
-  --tb-accent-soft: #eafbea;
+  --tb-accent-ink: #2f6b42;
+  --tb-accent-soft: #dcffdc;
   --tb-on-accent: #12351e;
   display: flex;
   height: 100dvh;
