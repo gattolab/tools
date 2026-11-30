@@ -21,9 +21,11 @@ jobs:
   ci:
     uses: gattolab/ci-templates/.github/workflows/app-ci.yml@main
     with:
-      app_name: wrappp-web
+      app_name: tools
       runner: '["self-hosted","Linux","X64"]'
       platforms: linux/amd64
+      environment: prod
+      promotion: pull_request
       gitops_repository: ${{ vars.GITOPS_REPOSITORY }}
     secrets:
       gitops_pat: ${{ secrets.GITOPS_PAT }}
