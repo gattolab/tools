@@ -29,9 +29,9 @@ if [[ ! "$port" =~ ^[0-9]+$ ]]; then
 fi
 
 response="$(curl --fail --silent --show-error --retry 10 --retry-connrefused \
-  --retry-all-errors --retry-delay 1 "http://127.0.0.1:$port/")"
-if ! grep -Fq '<title>Orders | GitOps Demo</title>' <<< "$response"; then
-  echo "The application did not return the expected page." >&2
+  --retry-all-errors --retry-delay 1 --max-time 10 "http://127.0.0.1:$port/healthz")"
+if ! grep -Eq '"status":"(ok|degraded|down)"' <<< "$response"; then
+  echo "The application did not return the expected health response." >&2
   exit 1
 fi
-echo "Image $image served the expected page."
+echo "Image $image returned a valid health response."

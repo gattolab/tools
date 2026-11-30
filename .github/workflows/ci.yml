@@ -21,7 +21,7 @@ jobs:
   ci:
     uses: gattolab/ci-templates/.github/workflows/app-ci.yml@main
     with:
-      app_name: orders
+      app_name: wrappp-web
       gitops_repository: ${{ vars.GITOPS_REPOSITORY }}
     secrets:
       gitops_pat: ${{ secrets.GITOPS_PAT }}
